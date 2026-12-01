@@ -1,6 +1,9 @@
 # Screen, Don't Swap: Tail-Safe Surrogates and Disagreement Audits for Protein Oracles
 
-Official companion repository for **"Screen, Don't Swap: Tail-Safe Surrogates and Disagreement Audits for Protein Oracles"** (v4.0 — RSC *Digital Discovery* / bioRxiv preprint; extended from [ML4Molecules @ NeurIPS 2026](https://openreview.net/forum?id=OybOV6ZeaV)).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24709010.svg)](https://doi.org/10.5281/zenodo.24709010)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Official companion repository for **"Screen, Don't Swap: Tail-Safe Surrogates and Disagreement Audits for Protein Oracles"** (v4.0 — RSC *Digital Discovery* / bioRxiv preprint; extended from [ML4Molecules @ NeurIPS 2026](https://openreview.net/forum?id=OybOV6ZeaV)). Permanent archival DOI (all versions): [`10.5281/zenodo.24709010`](https://doi.org/10.5281/zenodo.24709010) (`v4.0.0`: [`10.5281/zenodo.24709011`](https://doi.org/10.5281/zenodo.24709011)).
 
 ---
 
