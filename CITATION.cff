@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Screen, Don't Swap: Tail-Safe Surrogates and Disagreement Audits for Protein Oracles"
+message: "If you use this code or data manifests, please cite the accompanying manuscript."
+type: software
+authors:
+  - family-names: Leleytner
+    given-names: Adeliya
+    affiliation: Institute for Information Transmission Problems
+  - family-names: Romanova
+    given-names: Karina
+    affiliation: Yandex
+  - family-names: Devbunova
+    given-names: Viliana
+    affiliation: Yandex
+  - family-names: Nikolich
+    given-names: Aleksandr
+    affiliation: Keenable AI
+  - family-names: Platonov
+    given-names: Vladimir
+    affiliation: RawModels
+  - family-names: Leleytner
+    given-names: Gregory
+license: MIT
+version: 4.0.0
+date-released: "2026-12-01"

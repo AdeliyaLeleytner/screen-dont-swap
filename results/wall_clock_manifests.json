@@ -1,0 +1,73 @@
+{
+  "nucb_zs_650m_shard": {
+    "gpu": "NVIDIA H200",
+    "model": "facebook/esm2_t33_650M_UR50D",
+    "n_sequences": 1250,
+    "wall_sec": 7.49,
+    "ms_per_seq": 5.991,
+    "peak_gb": 1.95
+  },
+  "nucb_3b": {
+    "gpu": "NVIDIA H200",
+    "model": "facebook/esm2_t36_3B_UR50D",
+    "n_sequences": 17455,
+    "wall_sec": 45.35,
+    "ms_per_seq": 2.598,
+    "peak_gb": 7.0
+  },
+  "nucb_8m": {
+    "gpu": "NVIDIA H200",
+    "model": "facebook/esm2_t6_8M_UR50D",
+    "n_sequences": 17455,
+    "wall_sec": 7.83,
+    "ms_per_seq": 0.449,
+    "peak_gb": 0.21
+  },
+  "hydro_3b": {
+    "gpu": "NVIDIA H200",
+    "model": "facebook/esm2_t36_3B_UR50D",
+    "n_sequences": 22467,
+    "wall_sec": 27.89,
+    "ms_per_seq": 1.242,
+    "peak_gb": 7.12
+  },
+  "hydro_8m": {
+    "gpu": "NVIDIA H200",
+    "model": "facebook/esm2_t6_8M_UR50D",
+    "n_sequences": 22467,
+    "wall_sec": 4.88,
+    "ms_per_seq": 0.217,
+    "peak_gb": 0.23
+  },
+  "trpb_650m": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "model": "facebook/esm2_t33_650M_UR50D",
+    "n_sequences": 10000,
+    "wall_sec": 75.67,
+    "ms_per_seq": 7.567,
+    "peak_gb": 1.63
+  },
+  "amylase_650m": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "model": "facebook/esm2_t33_650M_UR50D",
+    "n_sequences": 3004,
+    "wall_sec": 24.75,
+    "ms_per_seq": 8.237,
+    "peak_gb": 1.63
+  },
+  "ired_650m": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "model": "facebook/esm2_t33_650M_UR50D",
+    "n_sequences": 4408,
+    "wall_sec": 24.63,
+    "ms_per_seq": 5.589,
+    "peak_gb": 1.63
+  },
+  "nucb_zs_650m_all8": {
+    "gpu": "NVIDIA H200",
+    "model": "facebook/esm2_t33_650M_UR50D",
+    "n_sequences": 10000,
+    "wall_sec": 60.9,
+    "ms_per_seq": 6.09
+  }
+}

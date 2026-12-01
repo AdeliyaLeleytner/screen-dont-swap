@@ -1,0 +1,186 @@
+{
+  "source": "UniProtKB Pfam PF14040 (exhaustive stream, BLOSUM62 semi-global alignment to PDB 5OMT mature domain 34..142)",
+  "n_uniprot_total": 2355,
+  "n_unique_70_300": 954,
+  "n_aligned": 264,
+  "identity_min_pct": 25.7,
+  "identity_median_pct": 59.6,
+  "identity_max_pct": 100.0,
+  "pdb_5omt_annotations": {
+    "helix3_catalytic": "S114-N129 (16 aa, carries metal-binding N117)",
+    "disulfide": "C66-C100",
+    "S114_min_dist_to_N117_A": 3.35,
+    "S114_CA_dist_to_N117_A": 5.11,
+    "S114_min_dist_to_D93_A": 8.83
+  },
+  "positions": {
+    "E69D": {
+      "pos": 69,
+      "wt": "E",
+      "mut": "D",
+      "role": "LLR_trap",
+      "n_nongap": 264,
+      "wt_pct": 4.92,
+      "mut_pct": 78.41,
+      "consensus_aa": "D",
+      "consensus_pct": 78.41,
+      "top4": {
+        "D": 78.41,
+        "N": 6.44,
+        "E": 4.92,
+        "S": 4.17
+      }
+    },
+    "S114P": {
+      "pos": 114,
+      "wt": "S",
+      "mut": "P",
+      "role": "LLR_trap",
+      "n_nongap": 264,
+      "wt_pct": 11.74,
+      "mut_pct": 72.73,
+      "consensus_aa": "P",
+      "consensus_pct": 72.73,
+      "top4": {
+        "P": 72.73,
+        "S": 11.74,
+        "A": 6.06,
+        "R": 1.89
+      }
+    },
+    "N129S": {
+      "pos": 129,
+      "wt": "N",
+      "mut": "S",
+      "role": "LLR_trap",
+      "n_nongap": 263,
+      "wt_pct": 6.08,
+      "mut_pct": 21.29,
+      "consensus_aa": "E",
+      "consensus_pct": 28.9,
+      "top4": {
+        "E": 28.9,
+        "S": 21.29,
+        "D": 20.53,
+        "R": 10.65
+      }
+    },
+    "A63P": {
+      "pos": 63,
+      "wt": "A",
+      "mut": "P",
+      "role": "Surr_top",
+      "n_nongap": 264,
+      "wt_pct": 5.68,
+      "mut_pct": 24.62,
+      "consensus_aa": "S",
+      "consensus_pct": 64.02,
+      "top4": {
+        "S": 64.02,
+        "P": 24.62,
+        "A": 5.68,
+        "T": 3.41
+      }
+    },
+    "D64S": {
+      "pos": 64,
+      "wt": "D",
+      "mut": "S",
+      "role": "Surr_top",
+      "n_nongap": 262,
+      "wt_pct": 17.94,
+      "mut_pct": 22.52,
+      "consensus_aa": "S",
+      "consensus_pct": 22.52,
+      "top4": {
+        "S": 22.52,
+        "A": 19.85,
+        "D": 17.94,
+        "E": 9.16
+      }
+    },
+    "Q78A": {
+      "pos": 78,
+      "wt": "Q",
+      "mut": "A",
+      "role": "Surr_top",
+      "n_nongap": 263,
+      "wt_pct": 6.84,
+      "mut_pct": 6.46,
+      "consensus_aa": "K",
+      "consensus_pct": 43.35,
+      "top4": {
+        "K": 43.35,
+        "E": 18.25,
+        "R": 13.69,
+        "Q": 6.84
+      }
+    },
+    "M99V": {
+      "pos": 99,
+      "wt": "M",
+      "mut": "V",
+      "role": "Surr_top",
+      "n_nongap": 263,
+      "wt_pct": 76.05,
+      "mut_pct": 7.6,
+      "consensus_aa": "M",
+      "consensus_pct": 76.05,
+      "top4": {
+        "M": 76.05,
+        "V": 7.6,
+        "S": 6.84,
+        "N": 3.42
+      }
+    },
+    "K105A": {
+      "pos": 105,
+      "wt": "K",
+      "mut": "A",
+      "role": "Shared_top",
+      "n_nongap": 264,
+      "wt_pct": 27.27,
+      "mut_pct": 28.41,
+      "consensus_aa": "A",
+      "consensus_pct": 28.41,
+      "top4": {
+        "A": 28.41,
+        "K": 27.27,
+        "T": 14.39,
+        "E": 10.61
+      }
+    },
+    "D93D": {
+      "pos": 93,
+      "wt": "D",
+      "mut": "D",
+      "role": "Catalytic_Mg",
+      "n_nongap": 264,
+      "wt_pct": 99.24,
+      "mut_pct": 99.24,
+      "consensus_aa": "D",
+      "consensus_pct": 99.24,
+      "top4": {
+        "D": 99.24,
+        "E": 0.38,
+        "N": 0.38
+      }
+    },
+    "N117N": {
+      "pos": 117,
+      "wt": "N",
+      "mut": "N",
+      "role": "Catalytic_Mg",
+      "n_nongap": 264,
+      "wt_pct": 98.86,
+      "mut_pct": 98.86,
+      "consensus_aa": "N",
+      "consensus_pct": 98.86,
+      "top4": {
+        "N": 98.86,
+        "Q": 0.76,
+        "A": 0.38
+      }
+    }
+  }
+}
