@@ -398,7 +398,7 @@ def make_fig3(v4: dict):
 
     ax_c.legend([l1, l2], ["Active hits / 96", "Trap muts / 48"], loc="upper left", fontsize=5.2, handlelength=1.25, frameon=False)
     ax_c.annotate("(c)", xy=(0, 1), xycoords="axes fraction", xytext=(0, 5), textcoords="offset points", ha="left", va="bottom", fontweight="bold", fontsize=7.8)
-    ax_c.annotate("Causal $\\lambda$ shrinkage sweep", xy=(0, 1), xycoords="axes fraction", xytext=(16, 5), textcoords="offset points", ha="left", va="bottom", fontsize=6.5, color="#333333")
+    ax_c.annotate("Diagnostic $\\lambda$ ablation", xy=(0, 1), xycoords="axes fraction", xytext=(16, 5), textcoords="offset points", ha="left", va="bottom", fontsize=6.5, color="#333333")
 
     # --- Panel (d): Cross-Landscape Library Frequency Prior vs Full Oracle ---
     fc = v4["freq_prior_cross_landscape"]
@@ -430,7 +430,7 @@ def make_fig3(v4: dict):
     save(fig, str(FIGS / "fig3_mechanism_traps"), formats=("pdf", "png"))
 
 
-def make_fig4_audit(v35: dict, v4: dict):
+def make_fig4_audit(v35: dict, v4: dict, v41c: dict):
     arows = v35["exact_wor_audit_10"]
     agg16 = v4["audit_adaptive_baselines"]["aggregate_10"]
 
@@ -463,6 +463,8 @@ def make_fig4_audit(v35: dict, v4: dict):
     ax_a.scatter([s_surr[2]], [s_surr[0]], marker="^", s=28, color=COL_DIRECT, zorder=4)
     ax_a.scatter([s_full[2]], [s_full[0]], marker="D", s=24, color=COL_FULL, zorder=4)
     ax_a.scatter([s_rrf[2]], [s_rrf[0]], marker="s", s=24, facecolors="white", edgecolors=COL_RRF, linewidths=1.0, zorder=4)
+    bma_rrf = v41c["bma_and_non_nucb"]["summary_10_canonical"]["bma_rrf"]
+    ax_a.scatter([bma_rrf["worst_reg"]], [bma_rrf["mean_hits"]], marker="P", s=26, color="#8C564B", zorder=4)
     ax_a.scatter([agg16["ts16"]["worst_reg"]], [agg16["ts16"]["mean_hits"]], marker="*", s=42, color=COL_UNIF, zorder=5)
     ax_a.scatter([agg16["dis16"]["worst_reg"]], [agg16["dis16"]["mean_hits"]], marker="o", s=34, color=COL_AUDIT, edgecolors="#111111", linewidths=0.65, zorder=6)
 
@@ -473,7 +475,7 @@ def make_fig4_audit(v35: dict, v4: dict):
     ax_a.annotate("Direct", xy=(s_surr[2], s_surr[0]), xytext=(0, 6), textcoords="offset points", ha="center", va="bottom", fontsize=5.1, color=COL_DIRECT)
     ax_a.annotate("Full", xy=(s_full[2], s_full[0]), xytext=(0, -8), textcoords="offset points", ha="center", va="top", fontsize=5.1, color=COL_FULL)
     ax_a.annotate("RRF", xy=(s_rrf[2], s_rrf[0]), xytext=(2, -7), textcoords="offset points", ha="left", va="top", fontsize=5.1, color="#8A3E69")
-    ax_a.annotate("TS 16w / Audit 16w", xy=(agg16["dis16"]["worst_reg"], agg16["dis16"]["mean_hits"]), xytext=(6, 4), textcoords="offset points",
+    ax_a.annotate("TS / Audit / BMA", xy=(agg16["dis16"]["worst_reg"], agg16["dis16"]["mean_hits"]), xytext=(6, 4), textcoords="offset points",
                   ha="left", va="bottom", fontsize=5.2, fontweight="bold", color="#006B4E")
 
     ax_a.set_xlim(0.5, 42.5); ax_a.set_ylim(28.5, 43.2)
@@ -494,9 +496,14 @@ def make_fig4_audit(v35: dict, v4: dict):
     ax_b.text(24.0, s_50[2] + 0.7, "50/50", ha="right", va="bottom", fontsize=5.2, color="#A86400")
     ax_b.text(24.0, s_rrf[2] - 0.8, "RRF", ha="right", va="top", fontsize=5.2, color="#8A3E69")
 
-    ax_b.plot(ws, worst_r, color=COL_DIRECT, ls="-", marker="o", ms=3.2, lw=1.25, label="Worst regret", zorder=4)
-    ax_b.plot(ws, mean_r, color=COL_UNIF, ls="-", marker="s", ms=2.7, lw=1.1, label="Mean regret", zorder=4)
-    ax_b.plot([16, 16], [0, 18.8], color=COL_AUDIT, ls=":", lw=0.85, zorder=2)
+    mm = v41c["audit_error_theory"]["minimax_bounds"]
+    mm_ws = np.array([4, 8, 16, 24])
+    mm_vals = np.array([mm["m2_2m4"]["minimax_regret_dp_le_050"], mm["m4_2m8"]["minimax_regret_dp_le_050"],
+                        mm["m8_2m16"]["minimax_regret_dp_le_050"], mm["m12_2m24"]["minimax_regret_dp_le_050"]])
+    ax_b.plot(mm_ws, mm_vals, color="#444444", ls="--", marker="^", ms=2.5, lw=1.0, label="Minimax bound", zorder=3)
+    ax_b.plot(ws, worst_r, color=COL_DIRECT, ls="-", marker="o", ms=3.2, lw=1.25, label="Emp. worst", zorder=4)
+    ax_b.plot(ws, mean_r, color=COL_UNIF, ls="-", marker="s", ms=2.7, lw=1.1, label="Emp. mean", zorder=4)
+    ax_b.plot([16, 16], [0, 17.0], color=COL_AUDIT, ls=":", lw=0.85, zorder=2)
 
     ax_b.set_xlim(-1.0, 25.5); ax_b.set_ylim(0, 26.0); ax_b.set_xticks([0, 4, 8, 16, 24])
     ax_b.set_xlabel("Audit wells $2m$ / 96", fontsize=6.7)
@@ -613,10 +620,11 @@ def main():
     v3 = json.loads((HERE / "v3_master.json").read_text())
     v35 = json.loads((HERE / "v35_upgrades.json").read_text())
     v4 = json.loads((HERE / "v4_rsc_suite.json").read_text())
+    v41c = json.loads((HERE / "v41_cpu_stats.json").read_text())
     make_fig1(v35)
     make_fig2(v3, v35, v4)
     make_fig3(v4)
-    make_fig4_audit(v35, v4)
+    make_fig4_audit(v35, v4, v41c)
     make_fig5_bo()
     print("All 5 v4.0 figures generated!")
 

@@ -1,0 +1,10 @@
+{
+  "seed": 101,
+  "n_full": 3000,
+  "n_screened": 1106,
+  "call_reduction": 2.7124773960216997,
+  "full_gpu_sec": 660.3001410800498,
+  "direct_screened_gpu_sec": 277.6045359300915,
+  "direct_wall_speedup": 2.3785639484159278,
+  "gpu": "NVIDIA GeForce RTX 4090"
+}

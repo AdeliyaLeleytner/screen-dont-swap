@@ -3,7 +3,12 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24709010.svg)](https://doi.org/10.5281/zenodo.24709010)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Official companion repository for **"Screen, Don't Swap: Tail-Safe Surrogates and Disagreement Audits for Protein Oracles"** (v4.0 — RSC *Digital Discovery* / bioRxiv preprint; extended from [ML4Molecules @ NeurIPS 2026](https://openreview.net/forum?id=OybOV6ZeaV)). Permanent archival DOI (all versions): [`10.5281/zenodo.24709010`](https://doi.org/10.5281/zenodo.24709010) (`v4.0.0`: [`10.5281/zenodo.24709011`](https://doi.org/10.5281/zenodo.24709011)).
+Official companion repository for **"Screen, Don't Swap: Tail-Safe Surrogates and Disagreement Audits for Protein Oracles"** (v4.1 — RSC *Digital Discovery* / bioRxiv preprint; extended from [ML4Molecules @ NeurIPS 2026](https://openreview.net/forum?id=OybOV6ZeaV)). Permanent archival Concept DOI (all versions): [`10.5281/zenodo.24709010`](https://doi.org/10.5281/zenodo.24709010).
+
+### What's New in `v4.1.0`
+- **Live 3D Structure Prediction Benchmarks (`facebook/esmfold_v1`, NVIDIA RTX 4090):** Hydrophobic Core ($N = 3{,}000$, 11.0 min full GPU, direct shortlisted timing **277.6 s vs. 660.3 s = 2.38× real GPU speedup**, 95.0% top-48 recall, Full 43.4 vs. Direct hybrid 22.9 vs. Audit 42.0) and Nuclease B ($N = 1{,}500$, 20.0 min full GPU, 94.6% top-48 recall, Direct 40.7 vs. Full ESMFold 26.3, Audit **37.8**).
+- **Multi-Landscape Zero-Shot ESM-2 650M LLR (`scripts/run_gpu_v41.py`):** TrpB ($N = 5{,}000$, **75.1% skip / 4.02× GPU speedup**, **100.0% top-48 recall**, Full 70.1 vs. Direct 51.9 vs. Audit **70.0**) and $\alpha$-Amylase ($N = 601$, 94.4% top-48 recall).
+- **Exact Audit Minimax Theory, Bayesian Model Averaging (`BMA-RRF 16w`), and Paired BO Non-Inferiority (`scripts/run_v41_cpu_stats.py`):** proves $2m = 16$ minimizes $\sup_{\Delta p \le 0.50} \mathbb{E}[\text{Regret}_{96}] = 5.17$ hits, adds `BMA-RRF 16w` (41.23 hits / 4.71 worst regret), and establishes 95% paired BO non-inferiority within $\le 1.71$ pp across all five FLIP2 landscapes (within 0.11 pp on Hydro Core at 2.91× fewer calls).
 
 ---
 

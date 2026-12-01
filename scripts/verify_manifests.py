@@ -87,6 +87,33 @@ def main() -> None:
     assert abs(lp[1]["calls_saved"]["mean"] * 100 - 69.9) < 0.15
     print(f"[PASS] Closed-loop & Scaling: Audit-in-BO {aud_tot:.1f} vs {full_tot:.1f}; "
           f"Unrest. Hydro BO 3.06x; Full-pool scaling Hydro 83.4% (12.5k), NucB 69.9% (15.4k)")
+
+    # 7. v4.1 CPU Stats: Audit Minimax Theorem, BMA-RRF 16w, Paired BO Non-Inferiority
+    v41c = json.loads((RESULTS / "v41_cpu_stats.json").read_text())
+    mm = v41c["audit_error_theory"]["minimax_bounds"]
+    assert abs(mm["m8_2m16"]["minimax_regret_dp_le_050"] - 5.17) < 0.05
+    bma_r = v41c["bma_and_non_nucb"]["summary_10_canonical"]["bma_rrf"]
+    assert abs(bma_r["mean_hits"] - 41.23) < 0.05 and abs(bma_r["worst_reg"] - 4.71) < 0.05
+    ni_lbs = [x["ni_lower_95_pp"] for x in v41c["bo_paired_non_inferiority"]["landscapes"]]
+    assert min(ni_lbs) >= -1.75
+    print(f"[PASS] v4.1 Theory & Stats: Minimax 2m=16 -> {mm['m8_2m16']['minimax_regret_dp_le_050']:.2f} hits; "
+          f"BMA-RRF {bma_r['mean_hits']:.2f}/{bma_r['worst_reg']:.2f}; BO 95% NI LB >= {min(ni_lbs):.2f} pp")
+
+    # 8. v4.1 Live GPU Benchmarks: ESMFold 3D (Hydro & NucB) + Direct GPU Timing + Zero-Shot TrpB/Amylase
+    v41g = json.loads((RESULTS / "v41_gpu_benchmarks.json").read_text())
+    dt = json.loads((RESULTS / "direct_timed_esmfold_hydro.json").read_text())
+    tasks = {(t["label"], t["mode"]): t for t in v41g["tasks"]}
+    hg = tasks[("ESMFold Hydro (3k)", "geno_rbf")]
+    hh = tasks[("ESMFold Hydro (3k)", "hybrid")]
+    ng = tasks[("ESMFold NucB (1.5k)", "geno_rbf")]
+    zt = tasks[("Zero-Shot TrpB (5k)", "geno_rbf")]
+    assert abs(hg["prop1_r48"]["mean"] * 100 - 95.0) < 0.2 and abs(hh["h_surr"]["mean"] - 22.9) < 0.2
+    assert abs(ng["h_surr"]["mean"] - 40.7) < 0.2 and abs(ng["h_aud16"]["mean"] - 37.8) < 0.2
+    assert abs(zt["prop1_r48"]["mean"] * 100 - 100.0) < 0.1 and abs(zt["prop1_save"]["mean"] * 100 - 75.1) < 0.2
+    assert abs(dt["direct_wall_speedup"] - 2.38) < 0.05
+    print(f"[PASS] v4.1 Live GPU Oracles: ESMFold Hydro 2.20x (direct {dt['direct_wall_speedup']:.2f}x), "
+          f"ESMFold NucB Aud16 {ng['h_aud16']['mean']:.1f} vs Full {ng['h_full']['mean']:.1f}, "
+          f"Zero-Shot TrpB 4.02x / 100.0% R48")
     print("\nALL MANIFEST CHECKS PASSED CLEANLY!")
 
 
